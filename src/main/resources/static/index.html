@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winnow Plagiarism Detector</title>
+  <meta name="description" content="Citation-aware, paragraph-level plagiarism detection with winnowed word-shingle fingerprints.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark">W</span> Winnow</div>
+    <span class="badge">Plagiarism detection POC</span>
+    <div class="spacer"></div>
+    <a class="gh" href="https://github.com/anshulsonone/winnow-plagiarism-detector" target="_blank" rel="noopener">GitHub ↗</a>
+    <button class="btn ghost theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">From InfoRead's publishing pipeline</span>
+    <h1>Catch copied paragraphs, <span class="grad">not quoted ones.</span></h1>
+    <p class="lead">Every article is reduced to a handful of <b>winnowed 8-word shingle fingerprints</b> (the MOSS algorithm).
+      New submissions are matched paragraph by paragraph against earlier work by other authors. Links, titles and attributed
+      quotes count as citations, so honest writers are never flagged.</p>
+  </section>
+
+  <div class="grid layout">
+    <!-- Editor -->
+    <section class="card">
+      <div class="card-h"><h2>Submission</h2><span class="sub">Pick a scenario or write your own HTML</span></div>
+      <div class="card-b">
+        <div class="chips" id="scenarios"></div>
+        <p class="scenario-desc muted" id="scenarioDesc"></p>
+        <div class="two">
+          <div>
+            <label class="lbl" for="title">Title</label>
+            <input type="text" id="title">
+          </div>
+          <div>
+            <label class="lbl" for="author">Submitting as</label>
+            <select id="author">
+              <option value="u-you|You">You (new author)</option>
+              <option value="u-priya|Priya Raman">Priya Raman</option>
+              <option value="u-marco|Marco Bellini">Marco Bellini</option>
+              <option value="u-lena|Lena Okafor">Lena Okafor</option>
+            </select>
+          </div>
+        </div>
+        <label class="lbl" for="html" style="margin-top:12px">Article HTML</label>
+        <textarea id="html" spellcheck="false" rows="14"></textarea>
+        <div class="row" style="margin-top:12px; flex-wrap:wrap">
+          <button class="btn primary" id="checkBtn">Check for plagiarism</button>
+          <button class="btn" id="publishBtn" title="Add this article to the corpus so later submissions are compared against it">Publish to corpus</button>
+          <span class="faint" id="hint" style="font-size:13px"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="card" id="resultsCard">
+      <div class="card-h"><h2>Result</h2><span class="sub" id="timing"></span></div>
+      <div class="card-b" id="results"><div class="empty">Run a check to see the paragraph-level breakdown.</div></div>
+    </section>
+  </div>
+
+  <h3 class="section-title">How the fingerprints are made</h3>
+  <section class="card">
+    <div class="card-h"><h2>Winnowing explorer</h2><span class="sub" id="explainSub"></span></div>
+    <div class="card-b">
+      <textarea id="explainText" rows="3">Volunteers dig out compacted soil, mix in compost and straw, and plant three saplings per square metre using only species that would grow there naturally.</textarea>
+      <div class="explain-legend">
+        <span><i class="sw sel"></i> kept fingerprint (window minimum)</span>
+        <span><i class="sw"></i> shingle discarded</span>
+        <span class="faint" id="guarantee"></span>
+      </div>
+      <div id="explain" class="shingles"></div>
+    </div>
+  </section>
+
+  <h3 class="section-title">Published corpus <span class="faint" id="corpusCount"></span></h3>
+  <div class="row" style="margin-bottom:10px"><button class="btn sm" id="resetBtn">Reset corpus</button></div>
+  <div class="corpus" id="corpus"></div>
+</main>
+
+<footer class="foot wrap">Algorithm: Schleimer, Wilkerson &amp; Aiken, <i>Winnowing: Local Algorithms for Document Fingerprinting</i> (SIGMOD 2003). Built by Anshul Sonone.</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
